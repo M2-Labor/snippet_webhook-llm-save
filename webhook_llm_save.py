@@ -6,7 +6,7 @@ import csv
 import json
 import os
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from typing import Literal
@@ -80,7 +80,7 @@ def salvar_csv(texto: str, classificacao: Classificacao) -> None:
         if novo:
             writer.writerow(CSV_HEADER)
         writer.writerow([
-            datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            datetime.now(UTC).isoformat(timespec="seconds"),
             texto,
             classificacao.categoria,
             f"{classificacao.confianca:.2f}",
