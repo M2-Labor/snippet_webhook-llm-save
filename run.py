@@ -53,7 +53,7 @@ def _install_requirements(py: Path) -> None:
     if not REQUIREMENTS.exists():
         print(f"[setup] aviso: {REQUIREMENTS} não encontrado, pulando pip install")
         return
-    print(f"[setup] instalando dependências ...")
+    print("[setup] instalando dependências ...")
     subprocess.check_call(
         [str(py), "-m", "pip", "install", "-q",
          "--disable-pip-version-check", "-r", str(REQUIREMENTS)]
@@ -139,5 +139,5 @@ if __name__ == "__main__":
         main()
     except subprocess.CalledProcessError as e:
         sys.exit(f"[erro] comando falhou com código {e.returncode}")
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 (handler top-level do CLI)
         sys.exit(f"[erro] {e}")

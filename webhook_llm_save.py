@@ -131,7 +131,6 @@ class WebhookHandler(BaseHTTPRequestHandler):
 
     def log_message(self, format: str, *args) -> None:
         """Silencia log padrão do http.server."""
-        pass
 
 
 if __name__ == "__main__":
