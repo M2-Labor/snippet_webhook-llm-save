@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import os
 import socket
-import subprocess
+import subprocess  # nosec B404 - bootstrap local cria .venv e roda o alvo
 import sys
 import time
 import urllib.error
@@ -44,7 +44,7 @@ def _ensure_venv() -> Path:
         print(f"[setup] venv já existe em {VENV_DIR}/")
         return VENV_DIR
     print(f"[setup] criando venv em {VENV_DIR}/ ...")
-    subprocess.check_call([sys.executable, "-m", "venv", str(VENV_DIR)])
+    subprocess.check_call([sys.executable, "-m", "venv", str(VENV_DIR)])  # nosec B603 - args fixos
     return VENV_DIR
 
 
@@ -54,7 +54,7 @@ def _install_requirements(py: Path) -> None:
         print(f"[setup] aviso: {REQUIREMENTS} não encontrado, pulando pip install")
         return
     print("[setup] instalando dependências ...")
-    subprocess.check_call(
+    subprocess.check_call(  # nosec B603 - args fixos do bootstrap
         [str(py), "-m", "pip", "install", "-q",
          "--disable-pip-version-check", "-r", str(REQUIREMENTS)]
     )
@@ -81,7 +81,7 @@ def _post_json(url: str, payload: dict) -> tuple[int, dict]:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=30) as resp:  # nosec B310 - localhost de teste
             return resp.status, json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode("utf-8"))
@@ -105,7 +105,7 @@ def main() -> None:
     env["PORT"] = str(port)
 
     print(f"[run] subindo servidor em background (porta {port}) ...")
-    server = subprocess.Popen([str(py), "-u", str(SERVER_SCRIPT)], env=env)
+    server = subprocess.Popen([str(py), "-u", str(SERVER_SCRIPT)], env=env)  # nosec B603 - args fixos
 
     try:
         _wait_server(port)

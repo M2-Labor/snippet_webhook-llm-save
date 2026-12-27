@@ -1,5 +1,7 @@
 # webhook-llm-save
 
+[![CI](https://github.com/M2-Labor/snippet_webhook-llm-save/actions/workflows/ci.yml/badge.svg)](https://github.com/M2-Labor/snippet_webhook-llm-save/actions/workflows/ci.yml)
+
 Recebe POST de webhook, classifica texto via LLM e persiste em CSV.
 
 Fecha o ciclo: **webhook → LLM → persistência** (o que os snippets 02 e 03 fizeram separado).
