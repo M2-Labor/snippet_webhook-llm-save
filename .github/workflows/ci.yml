@@ -1,4 +1,4 @@
-name: CI
+name: CI 05/09 - webhook-llm-save
 
 on:
   push:

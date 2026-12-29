@@ -85,7 +85,7 @@ timestamp,texto,categoria,confianca
 
 **O servidor foi encerrado limpo** via `terminate()` após o `wait_server()` e os POSTs. O CSV foi lido antes do shutdown, então não houve perda de dados.
 
-**Observação sobre determinismo:** no snippet 03, `"meu pedido atrasou 5 dias"` retornou confiança `0.95` (urgente); aqui retornou `0.92` (urgente). Mesmo prompt, mesmo modelo, `temperature=0` — o provedor ainda varia. Isso reforça a limitação já documentada no snippet 04: `temperature=0` reduz, mas não elimina variabilidade.
+**Observação sobre determinismo:** no `llm-structured-output`, `"meu pedido atrasou 5 dias"` retornou confiança `0.95` (urgente); aqui retornou `0.92` (urgente). Mesmo prompt, mesmo modelo, `temperature=0` — o provedor ainda varia. Isso reforça a limitação já documentada no `prompt-ab-test`: `temperature=0` reduz, mas não elimina variabilidade.
 
 **O que isso mostra:** o ciclo webhook → LLM → CSV funciona de ponta a ponta, com validação de contrato (Pydantic) e tratamento de erro (`APIError` → `500`). É a base para qualquer automação real que conecte um gatilho externo a uma classificação e persistência.
 
@@ -95,7 +95,7 @@ timestamp,texto,categoria,confianca
 - Sem retry em rate limit do LLM
 - Sem idempotência — se o mesmo webhook chegar 2×, grava 2 linhas no CSV
 - CSV append-only (cresce indefinidamente; em produção seria SQLite/Postgres)
-- Sem validação de assinatura HMAC (webhook de pagamento precisaria — ver snippet 07)
+- Sem validação de assinatura HMAC (webhook de pagamento precisaria — ver `webhook-hmac-validator`)
 - `run.py` mata o servidor com `terminate()` — se algo falhar no meio, o CSV pode ficar parcial
 
 ## Estrutura
