@@ -6,6 +6,13 @@ Recebe POST de webhook, classifica texto via LLM e persiste em CSV.
 
 Fecha o ciclo: **webhook → LLM → persistência** (o que os snippets 02 e 03 fizeram separado).
 
+## Em 30 segundos
+
+- **Problema:** um evento externo precisa ser classificado por IA e virar dado persistido sem script manual.
+- **Decisão:** receber POST de webhook, classificar via LLM e gravar CSV em um fluxo único reproduzível.
+- **Prova:** demo E2E com 1 comando + testes offline do fluxo.
+- **Limitação:** persiste em CSV e não valida assinatura do webhook (ver `webhook-hmac-validator`).
+
 ## Pré-requisito
 
 Chave da OpenRouter em `OPENROUTER_API_KEY` (veja `.env.example`).
